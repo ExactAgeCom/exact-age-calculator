@@ -1,0 +1,231 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Exact Age Calculator&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; padding:0;</p>
+<p class="p1">display:flex; align-items:center; justify-content:center; min-height:100vh;</p>
+<p class="p1">background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%); position:relative; }</p>
+<p class="p1">.container { background: #fff; padding:30px; border-radius:20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);</p>
+<p class="p1">max-width:550px; width:95%; text-align:center; position:relative; z-index:1; }</p>
+<p class="p1">h1 { margin-bottom: 10px; color:#222; }</p>
+<p class="p1">p { margin-bottom: 20px; color:#555; }</p>
+<p class="p1">label { font-weight:bold; display:block; margin-top:15px; }</p>
+<p class="p1">select { padding:12px; margin:5px; font-size:16px; border-radius:10px; border:1px solid #ccc; outline:none; }</p>
+<p class="p1">select:focus { border-color:#74b9ff; }</p>
+<p class="p1">button { background: linear-gradient(135deg, #74b9ff, #0984e3); color:white; border:none;</p>
+<p class="p1">padding:12px 20px; font-size:16px; border-radius:12px; cursor:pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; margin-top:15px; }</p>
+<p class="p1">button:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }</p>
+<p class="p1">#result { margin-top:25px; font-size:18px; color:#444; opacity:0; transition: opacity 0.6s ease; }</p>
+<p class="p1">#result.show { opacity:1; }</p>
+<p class="p1">.share { margin-top:20px; }</p>
+<p class="p1">.share button { background:#00acee; margin:5px; }</p>
+<p class="p1">.share button.copy { background:#2ecc71; }</p>
+<p class="p1">.milestones { margin-top:20px; font-size:16px; text-align:left; }</p>
+<p class="p1">.milestones h3 { margin-bottom:8px; color:#222; }</p>
+<p class="p1">.milestones ul { list-style:none; padding:0; }</p>
+<p class="p1">.milestones li { margin:10px 0; background:#f7f9fc; padding:10px 14px; border-radius:8px; }</p>
+<p class="p1">.milestones a { font-size:14px; margin-left:10px; text-decoration:none; color:#0984e3; }</p>
+<p class="p1">.milestones a:hover { text-decoration:underline; }</p>
+<p class="p1">.countdown { font-weight:bold; color:#e17055; margin-top:5px; }</p>
+<p class="p1">.progress-container { background:#dfe6e9; border-radius:6px; overflow:hidden; height:12px; margin-top:8px;}</p>
+<p class="p1">.progress-bar { height:100%; width:0%; background:#0984e3; transition: width 0.5s ease, background 0.5s ease; }</p>
+<p class="p1">#confettiCanvas { position:absolute; top:0; left:0; pointer-events:none; width:100%; height:100%; z-index:0; }</p>
+<p class="p1">@media (max-width: 600px) {</p>
+<p class="p1">.container { padding: 20px; border-radius: 15px; }</p>
+<p class="p1">select { width: 28%; margin: 5px 2px; font-size: 14px; padding: 8px; }</p>
+<p class="p1">button { width: 90%; font-size: 14px; padding: 10px; }</p>
+<p class="p1">#result { font-size: 16px; }</p>
+<p class="p1">.milestones li { font-size: 14px; padding: 8px 10px; }</p>
+<p class="p1">#milestoneCanvas { width: 95% !important; height: auto !important; }</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;canvas id="confettiCanvas"&gt;&lt;/canvas&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1">&lt;h1&gt;Exact Age Calculator 🎂&lt;/h1&gt;</p>
+<p class="p1">&lt;p&gt;Select your birthday and time:&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="customDateTimePicker"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label for="yearSelect"&gt;Select Your Birth Date:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="customDatePicker"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="yearSelect"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="monthSelect"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="daySelect"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label for="hourSelect"&gt;Select Your Birth Time:&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="customTimePicker"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="hourSelect"&gt;&lt;/select&gt; :</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="minuteSelect"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button onclick="calculateAge()"&gt;Find My Age&lt;/button&gt;</p>
+<p class="p1">&lt;div id="result"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="milestones" id="milestones"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="share" id="shareButtons" style="display:none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="shareTwitter()"&gt;🐦 Share on Twitter&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="shareFacebook()"&gt;📘 Share on Facebook&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="shareInstagram()"&gt;📸 Share on Instagram&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="copy" onclick="copyResult()"&gt;📋 Copy Age&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div style="margin-top:20px;"&gt;</p>
+<p class="p1">&lt;button onclick="generateMilestoneImage()"&gt;📸 Generate Shareable Image&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="shareMyAgeViral()"&gt;🚀 Share My Exact Age!&lt;/button&gt;</p>
+<p class="p1">&lt;canvas id="milestoneCanvas" style="display:none;"&gt;&lt;/canvas&gt;</p>
+<p class="p1">&lt;a id="downloadLink" style="display:none;" download="my_age_milestone.png"&gt;⬇️ Download Image&lt;/a&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ====== DATE &amp; TIME PICKER ======</p>
+<p class="p1">const yearSelect=document.getElementById("yearSelect");</p>
+<p class="p1">const monthSelect=document.getElementById("monthSelect");</p>
+<p class="p1">const daySelect=document.getElementById("daySelect");</p>
+<p class="p1">const hourSelect=document.getElementById("hourSelect");</p>
+<p class="p1">const minuteSelect=document.getElementById("minuteSelect");</p>
+<p class="p1">const currentYear=new Date().getFullYear();</p>
+<p class="p2"><br></p>
+<p class="p1">// Populate years</p>
+<p class="p1">for(let y=currentYear; y&gt;=1900; y--){ let opt=document.createElement("option"); opt.value=y; opt.text=y; yearSelect.appendChild(opt);}</p>
+<p class="p2"><br></p>
+<p class="p1">// Populate months</p>
+<p class="p1">const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];</p>
+<p class="p1">monthNames.forEach((m,i)=&gt;{let opt=document.createElement("option"); opt.value=i; opt.text=m; monthSelect.appendChild(opt);});</p>
+<p class="p2"><br></p>
+<p class="p1">// Populate days</p>
+<p class="p1">function updateDays(){<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const year=parseInt(yearSelect.value); const month=parseInt(monthSelect.value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const daysInMonth=new Date(year,month+1,0).getDate(); daySelect.innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let d=1;d&lt;=daysInMonth;d++){ let opt=document.createElement("option"); opt.value=d; opt.text=d; daySelect.appendChild(opt); }</p>
+<p class="p1">}</p>
+<p class="p1">yearSelect.addEventListener("change",updateDays);</p>
+<p class="p1">monthSelect.addEventListener("change",updateDays);</p>
+<p class="p1">updateDays(); // initialize</p>
+<p class="p2"><br></p>
+<p class="p1">// Populate hours 0-23</p>
+<p class="p1">for(let h=0;h&lt;24;h++){ let opt=document.createElement("option"); opt.value=h; opt.text=String(h).padStart(2,"0"); hourSelect.appendChild(opt);}</p>
+<p class="p1">// Populate minutes 0-59</p>
+<p class="p1">for(let m=0;m&lt;60;m++){ let opt=document.createElement("option"); opt.value=m; opt.text=String(m).padStart(2,"0"); minuteSelect.appendChild(opt);}</p>
+<p class="p2"><br></p>
+<p class="p1">// Helper to get full datetime</p>
+<p class="p1">function getSelectedDateTime(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const year=yearSelect.value; const month=monthSelect.value; const day=daySelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const hour=hourSelect.value; const minute=minuteSelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `${year}-${String(parseInt(month)+1).padStart(2,"0")}-${String(day).padStart(2,"0")}T${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}:00`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ====== AGE CALCULATION &amp; MILESTONES ======</p>
+<p class="p1">let countdownIntervals=[];</p>
+<p class="p1">function formatICSDate(date){ return date.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z"; }</p>
+<p class="p1">function createICSFile(title,date){ let start=formatICSDate(date); let end=formatICSDate(new Date(date.getTime()+60*60*1000));</p>
+<p class="p1">let ics=`BEGIN:VCALENDAR</p>
+<p class="p1">VERSION:2.0</p>
+<p class="p1">BEGIN:VEVENT</p>
+<p class="p1">SUMMARY:${title}</p>
+<p class="p1">DTSTART:${start}</p>
+<p class="p1">DTEND:${end}</p>
+<p class="p1">END:VEVENT</p>
+<p class="p1">END:VCALENDAR`; return URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); }</p>
+<p class="p2"><br></p>
+<p class="p1">function calculateAge(){</p>
+<p class="p1">const birthDateTime=new Date(getSelectedDateTime());</p>
+<p class="p1">const result=document.getElementById("result");</p>
+<p class="p1">const milestonesDiv=document.getElementById("milestones");</p>
+<p class="p1">countdownIntervals.forEach(clearInterval); countdownIntervals=[]; milestonesDiv.innerHTML="&lt;h3&gt;Upcoming Milestones 🎯&lt;/h3&gt;&lt;ul&gt;&lt;/ul&gt;";</p>
+<p class="p1">const now=new Date();</p>
+<p class="p1">if(birthDateTime&gt;now){ result.innerText="⚠️ Birthdate cannot be in the future!"; result.classList.add("show"); return;}</p>
+<p class="p1">let ageMillis=now-birthDateTime;</p>
+<p class="p1">let ageYears=Math.floor(ageMillis/(1000*60*60*24*365.2425));</p>
+<p class="p1">let ageMonths=Math.floor(ageMillis/(1000*60*60*24*30.436875))%12;</p>
+<p class="p1">let ageDays=Math.floor(ageMillis/(1000*60*60*24))%30;</p>
+<p class="p1">let ageHours=Math.floor(ageMillis/(1000*60*60))%24;</p>
+<p class="p1">let ageMinutes=Math.floor(ageMillis/(1000*60))%60;</p>
+<p class="p1">let ageSeconds=Math.floor(ageMillis/1000)%60;</p>
+<p class="p1">result.innerHTML=`🎉 You are exactly: ${ageYears} years, ${ageMonths} months, ${ageDays} days, ${ageHours} hours, ${ageMinutes} minutes, ${ageSeconds} seconds!`; result.classList.add("show");</p>
+<p class="p2"><br></p>
+<p class="p1">// Milestones</p>
+<p class="p1">const milestones=[10,18,21,30,40,50,60,70,80,90,100];</p>
+<p class="p1">const ul=milestonesDiv.querySelector("ul");</p>
+<p class="p1">milestones.forEach(m=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let milestoneDate=new Date(birthDateTime.getTime()); milestoneDate.setFullYear(birthDateTime.getFullYear()+m);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let countdownId=setInterval(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let now=new Date(); let diff=milestoneDate-now; if(diff&lt;0){ clearInterval(countdownId); return;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let days=Math.floor(diff/(1000*60*60*24)); let hours=Math.floor((diff/(1000*60*60))%24);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let minutes=Math.floor((diff/(1000*60))%60); let seconds=Math.floor((diff/1000)%60);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ul.querySelector(`#milestone-${m} .countdown`).innerText=`in ${days}d ${hours}h ${minutes}m ${seconds}s`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},1000); countdownIntervals.push(countdownId);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let li=document.createElement("li"); li.id=`milestone-${m}`; li.innerHTML=`${m}th Birthday &lt;span class="countdown"&gt;&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let a=document.createElement("a"); a.href=createICSFile(`${m}th Birthday`,milestoneDate); a.download=`${m}th_birthday.ics`; a.innerText="📅 Add to Calendar"; li.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ul.appendChild(li);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// Confetti</p>
+<p class="p1">launchConfetti(150);</p>
+<p class="p1">document.getElementById("shareButtons").style.display="block";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Copy &amp; Share</p>
+<p class="p1">function copyResult(){ navigator.clipboard.writeText(document.getElementById("result").innerText).then(()=&gt;alert("Copied to clipboard!")); }</p>
+<p class="p1">function shareTwitter(){ const text=document.getElementById("result").innerText; window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent("I just found out my exact age! 🎉 "+text)}`,"_blank"); }</p>
+<p class="p1">function shareFacebook(){ const text=document.getElementById("result").innerText; const url=encodeURIComponent(window.location.href);</p>
+<p class="p1">window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&amp;quote=${encodeURIComponent("I just found out my exact age! 🎉 "+text)}`,"_blank"); }</p>
+<p class="p1">function shareInstagram(){ const canvas=document.getElementById('milestoneCanvas'); if(!canvas) return alert("Generate your milestone image first!");</p>
+<p class="p1">navigator.clipboard.writeText(canvas.toDataURL("image/png")).then(()=&gt;alert("✅ Image copied! Open Instagram app and paste/download.")); }</p>
+<p class="p2"><br></p>
+<p class="p1">// Generate Image</p>
+<p class="p1">function generateMilestoneImage(){</p>
+<p class="p1">const canvas=document.getElementById("milestoneCanvas"); canvas.style.display="block"; canvas.width=500; canvas.height=500;</p>
+<p class="p1">const ctx=canvas.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,canvas.width,canvas.height);</p>
+<p class="p1">ctx.fillStyle="#222"; ctx.font="20px sans-serif"; ctx.textAlign="center";</p>
+<p class="p1">const text=document.getElementById("result").innerText;</p>
+<p class="p1">const lines=text.match(/.{1,40}/g); lines.forEach((line,i)=&gt;{ctx.fillText(line,canvas.width/2,50+i*30);});</p>
+<p class="p1">const link=document.getElementById("downloadLink"); link.href=canvas.toDataURL("image/png"); link.style.display="inline"; link.innerText="⬇️ Download Image";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Viral share simulation</p>
+<p class="p1">function shareMyAgeViral(){ alert("Share your exact age on social media to go viral!"); }</p>
+<p class="p2"><br></p>
+<p class="p1">// Confetti</p>
+<p class="p1">const confettiCanvas=document.getElementById("confettiCanvas"); const confettiCtx=confettiCanvas.getContext("2d");</p>
+<p class="p1">confettiCanvas.width=window.innerWidth; confettiCanvas.height=window.innerHeight;</p>
+<p class="p1">let confettiParticles=[];</p>
+<p class="p1">function launchConfetti(count=100){ confettiParticles=[]; const isMobile=window.innerWidth&lt;600;</p>
+<p class="p1">for(let i=0;i&lt;count;i++){ confettiParticles.push({ x: Math.random()*confettiCanvas.width,</p>
+<p class="p1">y: Math.random()*(isMobile?confettiCanvas.height/2:confettiCanvas.height)-(isMobile?confettiCanvas.height/2:confettiCanvas.height),</p>
+<p class="p1">r: Math.random()*(isMobile?4:6)+2, d: Math.random()*count, color:`hsl(${Math.random()*360},70%,60%)`,</p>
+<p class="p1">tilt: Math.random()*10-10, tiltAngleIncrement: Math.random()*0.07+0.05, tiltAngle:0});}</p>
+<p class="p1">animateConfetti();}</p>
+<p class="p1">function animateConfetti(){ confettiCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);</p>
+<p class="p1">confettiParticles.forEach(p=&gt;{ p.tiltAngle+=p.tiltAngleIncrement; p.y+=(Math.cos(p.d)+3+p.r/2)/2; p.x+=Math.sin(p.d);</p>
+<p class="p1">p.tilt=Math.sin(p.tiltAngle)*15; confettiCtx.beginPath(); confettiCtx.lineWidth=p.r; confettiCtx.strokeStyle=p.color;</p>
+<p class="p1">confettiCtx.moveTo(p.x+p.tilt+p.r/2,p.y); confettiCtx.lineTo(p.x+p.tilt,p.y+p.tilt+p.r/2); confettiCtx.stroke();});</p>
+<p class="p1">confettiParticles=confettiParticles.filter(p=&gt;p.y&lt;confettiCanvas.height+20);</p>
+<p class="p1">if(confettiParticles.length&gt;0) requestAnimationFrame(animateConfetti);}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
